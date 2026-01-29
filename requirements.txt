@@ -25,4 +25,4 @@ opencv-python==4.6.0.66
 sk-video
 xformers
 scikit-learn
-git+https://github.com/nerfstudio-project/gsplat.git
+# git+https://github.com/nerfstudio-project/gsplat.git

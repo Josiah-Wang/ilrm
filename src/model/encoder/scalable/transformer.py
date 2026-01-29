@@ -91,7 +91,7 @@ class CrossAttention(nn.Module):
         v = self.v(support).reshape(B_s, N_s, self.num_heads, C_s // self.num_heads)
 
         q, k = self.q_norm(q), self.k_norm(k)
-        x = xops.memory_efficient_attention(q, k, v, op=(xops.fmha.flash.FwOp, xops.fmha.flash.BwOp))
+        x = xops.memory_efficient_attention(q, k, v)
         x = rearrange(x, "(b v) l nh dh -> b (v l) (nh dh)", v=V)
 
         x = self.proj(x)
@@ -131,7 +131,7 @@ class SelfAttention(nn.Module):
         q, k, v = qkv[0], qkv[1], qkv[2] # (B, N, H, C)
 
         q, k = self.q_norm(q), self.k_norm(k)
-        x = xops.memory_efficient_attention(q, k, v, op=(xops.fmha.flash.FwOp, xops.fmha.flash.BwOp))
+        x = xops.memory_efficient_attention(q, k, v)
         x = rearrange(x, "b l nh dh -> b l (nh dh)")
 
         x = self.proj(x)

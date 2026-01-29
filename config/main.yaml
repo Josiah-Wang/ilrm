@@ -12,7 +12,7 @@ wandb:
   mode: disabled
   id: null
 
-mode: test
+mode: train
 
 dataset:
   overfit_to_scene: null
@@ -20,9 +20,9 @@ dataset:
 data_loader:
   # Avoid having to spin up new processes to print out visualizations.
   train:
-    num_workers: 10
-    persistent_workers: true
-    batch_size: 4
+    num_workers: 0
+    persistent_workers: false
+    batch_size: 1
     seed: 1234
   test:
     num_workers: 4
@@ -42,7 +42,7 @@ optimizer:
 
 checkpointing:
   load: null
-  every_n_train_steps: 20000
+  every_n_train_steps: 500
   save_top_k: -1
   pretrained_model: null
   resume: false
